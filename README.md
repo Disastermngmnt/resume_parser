@@ -68,7 +68,6 @@ python main.py
 
 4. The script will iterate through every file, perform the hybrid analysis, and print a ranked summary table at the end.
 
-*(Place a screenshot here of your actual terminal showing the final "BATCH ANALYSIS SUMMARY" table with rankings)*
 
 ---
 
