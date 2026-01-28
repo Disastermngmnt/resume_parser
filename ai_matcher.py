@@ -2,7 +2,7 @@ from google import genai  # Use the new import path for 2026
 import json
 
 # Initialize the client with your API key
-client = genai.Client(api_key="AIzaSyB02vHWUJ4sX0o7AbHMc9kbMBUJ4E_eMoc")
+client = genai.Client(api_key="add_api_key")
 
 
 def get_ai_analysis(resume_text, jd_text):
