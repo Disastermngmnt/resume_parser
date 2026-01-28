@@ -1,55 +1,73 @@
 import pdf_text
-import vectorization_similarity
-import nltk
-nltk.download('punkt_tab')
-# 1. Define your inputs
-resume_path = "Resume_Prasidham_Sinha (1).pdf"
-job_description = """Associate Product Manager (B2B SaaS - HRMS Focus)
-Company Overview
-We are a high-growth B2B SaaS startup seeking a results-oriented Associate Product Manager to bridge the gap between business strategy and technical execution in our Human Resource Management System (HRMS) product modules (p. 1). The ideal candidate will leverage modern technologies like GenAI, SQL, and Python to drive product outcomes and operational efficiency within cross-functional teams (p. 1).
-Key Responsibilities
-Agile Leadership & Product Delivery
-Facilitate Scrum ceremonies (Standups, Planning, Retro) for multiple cross-functional squads (p. 1).
-Direct the end-to-end delivery of key product modules, from requirement scoping to deployment (p. 1).
-Manage collaboration across engineering, design, and business teams to ensure successful product outcomes (p. 1).
-GenAI & Technical Product Innovation
-Spearhead the integration of AI/GenAI-driven features within the HRMS platform (p. 1).
-Leverage Python and NLP (Natural Language Processing) to develop features that improve efficiency and accuracy in areas like candidate-job matching (p. 1).
-Design high-fidelity wireframes in Figma and interactive prototypes using HTML/CSS/JS to validate features with enterprise clients and minimize engineering rework (p. 1).
-Data Engineering & Analytics
-Own the analytics charter for employee lifecycle and payroll modules, building and maintaining interactive dashboards in Power BI or Tableau (p. 1).
-Author and optimize complex SQL workflows, stored procedures, and data pipelines to improve system performance and reduce latency (pp. 1-2).
-Utilize data analysis to inform product decisions, identify bottlenecks, and drive automation strategies (p. 2).
-Strategic & Operational Management
-Document comprehensive data dictionaries and mapping rules for system migrations, ensuring data integrity (p. 2).
-Perform market research and competitive analysis to identify user needs and market gaps.
-Create support and training documentation for both internal and external users.
-Required Qualifications & Skills
-Education: Bachelor’s degree in Technology, Computer Science, Business, or a related field (p. 3).
-Experience: 2+ years of experience in product management, project operations, or a related analytics role (p. 1).
-Technical Skills:
-Data: Advanced SQL, Python (Pandas, NumPy, Scikit-learn), Excel (p. 3).
-Visualization: Power BI, Tableau, Looker Studio (p. 3).
-Product/Design: Jira, Confluence, Figma, Agile/Scrum Management, A/B Testing (p. 3).
-Development: HTML, CSS, JavaScript, GenAI (LLMs, RAG) (p. 3).
-Soft Skills: Strong analytical and problem-solving skills, excellent communication, and the ability to collaborate effectively with cross-functional teams."""
+import ensemble_scorer
 
 
-def run_pipeline():
-    # 2. Extract text from the PDF
-    print("Extracting text from resume...")
-    resume_raw = pdf_text.extract_text_from_pdf(resume_path)
+def main():
+    # User Inputs
+    # resume_path = input("Enter the path to your Resume(s) [File or Folder]: ")
+    resume_path = r"C:\Users\prasi\Downloads\Resume_Folder"
+    jd_text = """What You’ll Do
+Tackle founder-level problems. Dive into ambiguous questions (e.g., “How do we cut customer onboarding time by 40%?”) and deliver a data-backed solution—process, product spec, or growth playbook.
 
-    # 3. Calculate compatibility using your scoring engine
-    print("Calculating compatibility score...")
-    results = vectorization_similarity.get_compatibility_score(resume_raw, job_description)
+Shadow → Own. Start by shadowing founders and execs across GTM, product, and ops; quickly take the steering wheel for projects worth $1M+ in ARR or cost savings.
 
-    # 4. Output the final report
-    print("\n--- Final Analysis ---")
-    print(f"Overall Match: {results['overall_score']}%")
-    print(f"Experience: {results['experience_found']}")
-    print(f"Top Skills Matched: {', '.join(results['matched_skills'])}")
+Be the connective tissue. Translate hard manufacturing realities from shop-floor SMEs into crisp product requirements; then turn those into value propositions sales can run with.
+
+Scale what works. Systematize every win—dashboards, SOPs, automations—so the next team member can sprint from day 1.
+
+Rinse, learn, repeat. Each quarter you’ll rotate (sales → CS → product → biz ops), compounding domain depth while keeping a 10,000-foot strategic view.
+
+You Might Thrive Here If You…
+
+Love messy problems. You run towards the smoke, disassemble chaos into first-principles, then rebuild in clean layers of logic & data.
+
+Play in spreadsheets & slides with equal joy. Google Sheets in the morning; crisp narrative memo by lunch; client demo at 4 PM.
+
+Have a bias for action. You’d rather ship v0.1 today and iterate than debate v2.0 for weeks.
+
+Communicate like an engineer and a poet. Precision when the stakes are technical; story when hearts & budgets are on the line.
+
+Are hungry—really hungry. Titles don’t impress you; impact does. You measure weeks in learnings shipped.
+
+Bring 1-5 years of high-intensity experience. Early-stage startup, tier-one consulting, I-banking, ops in manufacturing—anything that shows you can out-execute peers.
+
+About Leucine
+
+Leucine is a fast-growing, Series A-funded Enterprise SaaS platform focused on transforming pharmaceutical manufacturing. With over $10 million raised from top-tier global investors, our mission is to make drug manufacturing across the globe more compliant, efficient, and technology-driven."""
+
+    # 1. Load Resumes
+    all_resumes = pdf_text.load_resumes(resume_path)
+
+    if not all_resumes:
+        print("No resumes to process. Exiting.")
+        return
+
+    print(f"\n🚀 Found {len(all_resumes)} resumes. Starting analysis...\n")
+
+    # 2. Process in a Loop
+    final_reports = []
+    for filename, text in all_resumes.items():
+        print(f"🔍 Analyzing: {filename}...")
+        report = ensemble_scorer.calculate_final_score(text, jd_text)
+        report['filename'] = filename
+        final_reports.append(report)
+
+    # 3. Final Summary Output
+    print("\n" + "=" * 50)
+    print("🏆 BATCH ANALYSIS SUMMARY 🏆")
+    print("=" * 50)
+
+    # Sort by score (highest first)
+    final_reports.sort(key=lambda x: x['final_score'], reverse=True)
+
+    for r in final_reports:
+        print(f"\n📄 FILE: {r['filename']}")
+        print(f"⭐ FINAL SCORE: {r['final_score']}% (AI: {r['ai_score']} | NLTK: {r['nltk_score']})")
+        print(f"✅ STRENGTHS: {', '.join(r['strengths'])}")
+        print(f"⚠️ WEAKNESSES: {', '.join(r['weaknesses'])}")
+        print(f"📝 REASONING: {r['reasoning']}")
+        print("-" * 30)
 
 
 if __name__ == "__main__":
-    run_pipeline()
+    main()
