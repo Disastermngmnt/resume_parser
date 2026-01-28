@@ -1,6 +1,3 @@
-Since we've got the code organized and the repository linked, a professional `README.md` is the perfect way to showcase your work to others (and your future self!). 🌟
-
-I'll provide a structured template for your README. For the images, I've placed tags like `![Main Pipeline](pipeline.png)`—you can replace these with actual screenshots of your terminal output or a architecture diagram you've created.
 
 # 📄 Resume Parser & Matcher
 
@@ -46,9 +43,6 @@ While the current version uses traditional NLP (TF-IDF and POS tagging), this pr
 > **Experience**: 6 yrs (Required: 5 yrs)
 > **Matched Skills**: Python, SQL, AWS, Machine Learning...
 
----
-
-### Let's finalize the repo!
 
 Since you mentioned earlier that the "Auto-Extraction" pulls in generic words like "office" or "team," we can add a small **blacklist filter** to your code before you push this final version.
 
