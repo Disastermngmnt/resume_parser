@@ -1,7 +1,7 @@
 import google.generativeai as genai
 
 # Use your same API key here
-genai.configure(api_key="AIzaSyB38XTeXFA3LiJwLItbhi2a-oumgKwWpcU")
+genai.configure(api_key="add_api_key")
 
 print("Checking available models...")
 for m in genai.list_models():
